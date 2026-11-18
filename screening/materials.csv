@@ -1,0 +1,13 @@
+name,n,k,source
+Halley-like dust,1.98,0.48,danielle_repo
+Amorphous silicate (forsterite),1.677,0.0044,danielle_repo
+Water ice,1.308,1.43e-8,danielle_repo
+Carbon dioxide ice,1.41,1.05e-6,danielle_repo
+Iron-rich pyroxene,1.675,0.0212,danielle_repo
+Olivine,1.743,0.066,danielle_repo
+Amorphous carbon,2.14,0.805,danielle_repo
+Pyrrhotite (FeS),1.70,1.86,danielle_repo
+Iron-rich olivine (fayalite),1.85,0.00077,danielle_repo
+Cosmic organic refractory,1.98,0.2677,danielle_repo
+Tholin ice,1.540,0.0012,danielle_repo
+Titan tholins,1.557,0.0009,danielle_repo

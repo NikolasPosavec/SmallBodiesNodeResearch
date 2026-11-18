@@ -31,3 +31,5 @@ sweeps/**/*.obj
 sweeps/**/diffuse_pmatrix.in
 sweeps/diffuse_pmatrix.in
 sweeps/sweep.log
+# screening: per-run mesh copies (the master mesh is screening/**/shape/particle.off)
+screening/**/runs/**/*.off
