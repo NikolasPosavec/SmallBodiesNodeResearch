@@ -1,0 +1,13 @@
+material,n,k,rms_diff_pol_10_170,max_pol_sphere,angle_max_pol_sphere,max_pol_irregular,angle_max_pol_irregular
+Water ice,1.308,1.43e-08,0.1985,0.482854,75,0.263837,60
+Carbon dioxide ice,1.41,1.05e-06,0.1701,0.472154,80,0.238348,70
+Iron-rich olivine (fayalite),1.85,0.00077,0.1185,0.288771,105,0.186953,80
+Titan tholins,1.557,0.0009,0.1685,0.53154,85,0.240319,75
+Tholin ice,1.54,0.0012,0.1723,0.530029,95,0.213902,75
+Amorphous silicate (forsterite),1.677,0.0044,0.1418,0.351777,95,0.252585,85
+Iron-rich pyroxene,1.675,0.0212,0.1521,0.640717,95,0.648908,80
+Olivine,1.743,0.066,0.0345,0.83815,55,0.845175,75
+Cosmic organic refractory,1.98,0.2677,0.0030,0.984212,55,0.983934,55
+Halley-like dust,1.98,0.48,0.0029,0.955632,50,0.955667,50
+Amorphous carbon,2.14,0.805,0.0031,0.911229,45,0.91155,45
+Pyrrhotite (FeS),1.7,1.86,0.0024,0.622293,40,0.625308,40

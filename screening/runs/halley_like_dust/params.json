@@ -1,0 +1,29 @@
+{
+  "material": "Halley-like dust",
+  "n": 1.98,
+  "k": 0.48,
+  "source": "danielle_repo",
+  "nrays": 20000,
+  "nbins": 36,
+  "size_parameter": 20,
+  "wavelen": 6.283185307179586,
+  "ray_seed": 12345,
+  "solid": true,
+  "shape": {
+    "sigma": 0.2,
+    "power_law": 4.0,
+    "lmin": 2,
+    "lmax": 10,
+    "seed": 1,
+    "rows_per_octant": 30
+  },
+  "mesh_sha256": "18f522b6f3e502284195cbecd653e5a3a7578c9506b170c842cc475cfbf20af5",
+  "siris_fixed": {
+    "max_scattering": 200,
+    "killswitch_start": 70,
+    "I_cutoff_limit": 1e-07,
+    "force_interaction": 1,
+    "beam_radius": -1
+  },
+  "runtime_s": 2.8
+}

@@ -1,0 +1,29 @@
+{
+  "material": "Iron-rich olivine (fayalite)",
+  "n": 1.85,
+  "k": 0.00077,
+  "source": "danielle_repo",
+  "nrays": 20000,
+  "nbins": 36,
+  "size_parameter": 20,
+  "wavelen": 6.283185307179586,
+  "ray_seed": 12345,
+  "solid": true,
+  "shape": {
+    "sigma": 0.01,
+    "power_law": 4.0,
+    "lmin": 10,
+    "lmax": 30,
+    "seed": 1,
+    "rows_per_octant": 30
+  },
+  "mesh_sha256": "7f09a496f825e5ae5c1dc26ec898505c3d19f8852d3898605f7c4c4f1296e6d3",
+  "siris_fixed": {
+    "max_scattering": 200,
+    "killswitch_start": 70,
+    "I_cutoff_limit": 1e-07,
+    "force_interaction": 1,
+    "beam_radius": -1
+  },
+  "runtime_s": 170.6
+}

@@ -1,0 +1,13 @@
+material,n,k,max_pol,angle_max_pol,min_pol,angle_min_pol,S11_0,S11_180,Q_abs,Q_sca,nrays,nbins,source,run_dir,status,error
+Halley-like dust,1.98,0.48,0.955667,50,0.0026886,175,0,0.585754,0.823531,0.176469,20000,36,danielle_repo,screening/runs/halley_like_dust,skipped_done,
+Amorphous silicate (forsterite),1.677,0.0044,0.252585,85,0.00218319,175,6.96463,0.502132,0.349307,0.650654,20000,36,danielle_repo,screening/runs/amorphous_silicate_forsterite,skipped_done,
+Water ice,1.308,1.43e-08,0.263837,60,-0.0250335,165,20.2588,0.0965599,1.03957e-06,0.999999,20000,36,danielle_repo,screening/runs/water_ice,skipped_done,
+Carbon dioxide ice,1.41,1.05e-06,0.238348,70,-1.33937e-05,175,13.4004,0.579976,9.08803e-05,0.999909,20000,36,danielle_repo,screening/runs/carbon_dioxide_ice,skipped_done,
+Iron-rich pyroxene,1.675,0.0212,0.648908,80,-0.00104619,175,7.25838,0.470978,0.720181,0.279791,20000,36,danielle_repo,screening/runs/iron_rich_pyroxene,skipped_done,
+Olivine,1.743,0.066,0.845175,75,0.00331762,175,3.60609,0.21774,0.862634,0.137355,20000,36,danielle_repo,screening/runs/olivine,skipped_done,
+Amorphous carbon,2.14,0.805,0.91155,45,0.00230696,175,0,0.650615,0.774648,0.225352,20000,36,danielle_repo,screening/runs/amorphous_carbon,skipped_done,
+Pyrrhotite (FeS),1.7,1.86,0.625308,40,0.00150813,175,0,0.735312,0.604749,0.395251,20000,36,danielle_repo,screening/runs/pyrrhotite_fes,skipped_done,
+Iron-rich olivine (fayalite),1.85,0.00077,0.186953,80,-0.0060678,160,5.36901,0.624069,0.109967,0.889982,20000,36,danielle_repo,screening/runs/iron_rich_olivine_fayalite,skipped_done,
+Cosmic organic refractory,1.98,0.2677,0.983934,55,0.00254987,175,4.48648,0.573672,0.838233,0.161767,20000,36,danielle_repo,screening/runs/cosmic_organic_refractory,skipped_done,
+Tholin ice,1.54,0.0012,0.213902,75,0.000803443,170,13.6321,0.422928,0.112816,0.88718,20000,36,danielle_repo,screening/runs/tholin_ice,skipped_done,
+Titan tholins,1.557,0.0009,0.240319,75,-0.00851219,175,9.54429,0.362404,0.0880646,0.911931,20000,36,danielle_repo,screening/runs/titan_tholins,skipped_done,

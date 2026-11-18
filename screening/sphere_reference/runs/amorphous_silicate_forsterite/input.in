@@ -1,0 +1,12 @@
+nrays 20000
+max_scattering 200
+killswitch_start 70
+nbins 36
+I_cutoff_limit 1e-07
+seed 12345
+wavelen 6.283185307179586
+mesh_scale 20
+mesh particle.off
+force_interaction 1
+beam_radius -1
+material1 1.677 0.0044 0

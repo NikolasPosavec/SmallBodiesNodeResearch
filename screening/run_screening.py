@@ -27,6 +27,10 @@ Usage (from anywhere; all paths are relative to the repo):
     python3 screening/run_screening.py --list           # show materials and status
     python3 screening/run_screening.py --only olivine   # one material (name or folder name)
 
+Reference screen on Danielle's near-spherical particle, to measure shape effects:
+    python3 screening/run_screening.py --shape sigma=0.01 lmin=10 lmax=30 \
+        --out screening/sphere_reference
+
 The follow-up production run (900k rays, 1 deg bins) for one chosen material,
 kept separate from the screen:
     python3 screening/run_screening.py --only olivine --nrays 900000 --nbins 180 \
@@ -239,12 +243,12 @@ def summarize_output(path):
     }
 
 
-def run_params(mat, nrays, nbins, mesh_hash):
+def run_params(mat, nrays, nbins, shape, mesh_hash):
     return {
         "material": mat["name"], "n": mat["n"], "k": mat["k"], "source": mat["source"],
         "nrays": nrays, "nbins": nbins, "size_parameter": SIZE_PARAMETER,
         "wavelen": WAVELEN, "ray_seed": RAY_SEED, "solid": True,
-        "shape": SHAPE, "mesh_sha256": mesh_hash, "siris_fixed": SIRIS_FIXED,
+        "shape": shape, "mesh_sha256": mesh_hash, "siris_fixed": SIRIS_FIXED,
     }
 
 
@@ -256,13 +260,13 @@ def is_done(run_dir, params):
     return all(old.get(k) == v for k, v in params.items())
 
 
-def run_one(mat, mesh, runs_dir, nrays, nbins, mesh_hash, force, counter):
+def run_one(mat, mesh, runs_dir, nrays, nbins, shape, mesh_hash, force, counter):
     folder = safe_name(mat["name"])
     run_dir = runs_dir / folder
     result = {"material": mat["name"], "n": mat["n"], "k": mat["k"],
               "source": mat["source"], "nrays": nrays, "nbins": nbins,
               "run_dir": rel(run_dir), "status": "", "error": ""}
-    params = run_params(mat, nrays, nbins, mesh_hash)
+    params = run_params(mat, nrays, nbins, shape, mesh_hash)
     try:
         if not force and is_done(run_dir, params):
             log(f"skip  {mat['name']} (already done with these settings)")
@@ -327,6 +331,8 @@ def main():
     ap.add_argument("--only", nargs="+", metavar="NAME",
                     help="run only these materials (name or folder name, case-insensitive)")
     ap.add_argument("--force", action="store_true", help="redo runs that are already done")
+    ap.add_argument("--shape", nargs="+", metavar="KEY=VALUE", default=[],
+                    help="override SHAPE settings, e.g. --shape sigma=0.01 lmin=10 lmax=30")
     ap.add_argument("--list", action="store_true", help="list materials and status, then exit")
     args = ap.parse_args()
 
@@ -353,8 +359,15 @@ def main():
         if not exe.exists():
             sys.exit(f"Missing {exe.relative_to(REPO)}; build it first (make GS multiparticle)")
 
-    log(f"shape: {SHAPE}")
-    mesh = make_shape(out_dir, SHAPE)
+    shape = dict(SHAPE)
+    for item in args.shape:
+        key, _, value = item.partition("=")
+        if key not in SHAPE or not value:
+            sys.exit(f"--shape: expected KEY=VALUE with KEY in {list(SHAPE)}, got {item!r}")
+        shape[key] = type(SHAPE[key])(value)
+
+    log(f"shape: {shape}")
+    mesh = make_shape(out_dir, shape)
     mesh_hash = sha256(mesh)
     log(f"mesh:  {rel(mesh)}  sha256 {mesh_hash[:12]}")
     log(f"{len(materials)} materials, {args.nrays} rays, {args.nbins} bins "
@@ -365,7 +378,7 @@ def main():
     with ThreadPoolExecutor(max_workers=args.jobs) as pool:
         results = list(pool.map(
             lambda m: run_one(m, mesh, runs_dir, args.nrays, args.nbins,
-                              mesh_hash, args.force, counter),
+                              shape, mesh_hash, args.force, counter),
             materials))
 
     results_path = out_dir / "screening_results.csv"

@@ -1,0 +1,43 @@
+[15:21:09] shape: {'sigma': 0.01, 'power_law': 4.0, 'lmin': 10, 'lmax': 30, 'seed': 1, 'rows_per_octant': 30}
+[15:21:09] mesh:  screening/sphere_reference/shape/particle.off  sha256 7f09a496f825
+[15:21:09] 12 materials, 20000 rays, 36 bins (5 deg), x = 20, 4 parallel jobs
+[15:21:09] start Water ice  (n=1.308, k=1.43e-08)
+[15:21:09] start Carbon dioxide ice  (n=1.41, k=1.05e-06)
+[15:21:09] start Halley-like dust  (n=1.98, k=0.48)
+[15:21:09] start Amorphous silicate (forsterite)  (n=1.677, k=0.0044)
+[15:21:12] done  Halley-like dust  3 s  [1/12 new runs]
+[15:21:12] start Iron-rich pyroxene  (n=1.675, k=0.0212)
+[15:21:28] done  Water ice  19 s  [2/12 new runs]
+[15:21:28] start Olivine  (n=1.743, k=0.066)
+[15:21:33] done  Iron-rich pyroxene  21 s  [3/12 new runs]
+[15:21:33] start Amorphous carbon  (n=2.14, k=0.805)
+[15:21:37] done  Amorphous carbon  4 s  [4/12 new runs]
+[15:21:37] start Pyrrhotite (FeS)  (n=1.7, k=1.86)
+[15:21:38] done  Olivine  10 s  [5/12 new runs]
+[15:21:38] start Iron-rich olivine (fayalite)  (n=1.85, k=0.00077)
+[15:21:41] done  Pyrrhotite (FeS)  4 s  [6/12 new runs]
+[15:21:41] start Cosmic organic refractory  (n=1.98, k=0.2677)
+[15:21:41] done  Carbon dioxide ice  32 s  [7/12 new runs]
+[15:21:41] start Tholin ice  (n=1.54, k=0.0012)
+[15:21:45] done  Cosmic organic refractory  4 s  [8/12 new runs]
+[15:21:45] start Titan tholins  (n=1.557, k=0.0009)
+[15:22:35] done  Amorphous silicate (forsterite)  86 s  [9/12 new runs]
+[15:23:22] done  Tholin ice  101 s  [10/12 new runs]
+[15:23:32] done  Titan tholins  107 s  [11/12 new runs]
+[15:24:29] done  Iron-rich olivine (fayalite)  171 s  [12/12 new runs]
+[15:24:29] finished in 200 s; 0 failed
+[15:24:29] results: screening/sphere_reference/screening_results.csv
+
+material                             max pol  @deg  min pol  @deg
+Halley-like dust                       0.956    50    0.002   175
+Amorphous silicate (forsterite)        0.352    95    0.030   175
+Water ice                              0.483    75    0.001   170
+Carbon dioxide ice                     0.472    80   -0.018   175
+Iron-rich pyroxene                     0.641    95    0.020   175
+Olivine                                0.838    55    0.003   175
+Amorphous carbon                       0.911    45    0.002   175
+Pyrrhotite (FeS)                       0.622    40    0.001   175
+Iron-rich olivine (fayalite)           0.289   105    0.008   175
+Cosmic organic refractory              0.984    55    0.002   175
+Tholin ice                             0.530    95    0.007   140
+Titan tholins                          0.532    85    0.032   135

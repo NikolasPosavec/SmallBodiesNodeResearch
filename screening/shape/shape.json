@@ -1,0 +1,9 @@
+{
+  "sigma": 0.2,
+  "power_law": 4.0,
+  "lmin": 2,
+  "lmax": 10,
+  "seed": 1,
+  "rows_per_octant": 30,
+  "mesh_sha256": "18f522b6f3e502284195cbecd653e5a3a7578c9506b170c842cc475cfbf20af5"
+}
