@@ -7,6 +7,7 @@ Makes, in docs/img/:
   - gallery_sigma.png: the four side by side at the same scale,
   - the exact particle used in the materials screening
     (read from screening/shape/particle.off),
+  - a GS approximation of the best-fit particle of Ito, Kolokolova et al. (2022),
   - Danielle's batch-run particle (multi-particle/example/siris-output.off) for
     the "known issues" section.
 
@@ -43,6 +44,12 @@ DANIELLE_SHAPE = {"sigma": 0.01, "power_law": 4, "lmin": 10, "lmax": 30, "seed":
 GALLERY_SIGMAS = [0.01, 0.1, 0.2, 0.3]
 GALLERY_BASE = {"power_law": 4.0, "lmin": 2, "lmax": 10, "seed": 1, "rows_per_octant": 30}
 
+# GS approximation of the best-fit particle of Ito, Kolokolova et al. (2022),
+# Gamma = 7 deg, rho = 80%: nu 0.5 on degrees 2-20 gives Gamma ~ 7 deg, and
+# sigma 0.125 gives rho ~ 80% (finer mesh to resolve degree 20).
+PAPER_MATCH_SHAPE = {"sigma": 0.125, "power_law": 0.5, "lmin": 2, "lmax": 20, "seed": 1,
+                     "rows_per_octant": 40}
+
 COLOR = "#c9a27e"   # dusty tan
 VIEW = dict(elev=22, azim=35)
 
@@ -70,9 +77,31 @@ def tag(shape):
             f"_l{shape['lmin']}-{shape['lmax']}_seed{shape['seed']}")
 
 
-def label(shape):
-    return (f"σ = {shape['sigma']:g},  ν = {shape['power_law']:g}\n"
-            f"degrees {shape['lmin']}–{shape['lmax']},  seed {shape['seed']}")
+def correlation_angle(shape):
+    """Correlation angle Gamma (deg) of GS's power-law covariance.
+
+    Same definition as GS (src/sirisgaussiansphere.f, csini): correlation length
+    ell = 1/sqrt(sum c_l l(l+1)/2) with normalized c_l ~ l^-nu on lmin..lmax,
+    and Gamma = 2 arcsin(ell/2) (Muinonen). This is the Gamma used in
+    Ito, Kolokolova et al. (2022), Eqs. (5)-(6).
+    """
+    l = np.arange(shape["lmin"], shape["lmax"] + 1, dtype=float)
+    c = l ** -float(shape["power_law"])
+    c /= c.sum()
+    ell = 1 / np.sqrt(np.sum(c * l * (l + 1) / 2))
+    return np.degrees(2 * np.arcsin(min(ell / 2, 1.0)))
+
+
+def roughness_ratio(verts):
+    """rho = (max R - min R) / mean R x 100%, Ito, Kolokolova et al. (2022) Eq. (7)."""
+    r = np.linalg.norm(verts, axis=1)
+    return (r.max() - r.min()) / r.mean() * 100
+
+
+def label(shape, verts):
+    return (f"σ = {shape['sigma']:g},  ν = {shape['power_law']:g},  "
+            f"degrees {shape['lmin']}–{shape['lmax']},  seed {shape['seed']}\n"
+            f"Γ ≈ {correlation_angle(shape):.0f}°,  ρ = {roughness_ratio(verts):.0f}%")
 
 
 def draw(ax, verts, faces, lim, title=None):
@@ -92,7 +121,7 @@ def save_single(verts, faces, shape, path, note=None):
     lim = np.abs(verts).max()
     fig = plt.figure(figsize=(4, 4.3))
     ax = fig.add_subplot(projection="3d")
-    title = label(shape) + (f"\n{note}" if note else "")
+    title = label(shape, verts) + (f"\n{note}" if note else "")
     draw(ax, verts, faces, lim, title)
     fig.savefig(path, dpi=150, bbox_inches="tight", facecolor="white")
     plt.close(fig)
@@ -111,13 +140,17 @@ def main():
             verts, faces = make_mesh(shape, Path(tmp) / tag(shape))
             gallery.append((shape, verts, faces))
             save_single(verts, faces, shape, IMG_DIR / f"gs_{tag(shape)}.png")
+        verts, faces = make_mesh(PAPER_MATCH_SHAPE, Path(tmp) / "paper_match")
+        save_single(verts, faces, PAPER_MATCH_SHAPE,
+                    IMG_DIR / f"paper_bestfit_approx_{tag(PAPER_MATCH_SHAPE)}.png",
+                    note="(≈ Ito et al. 2022 best fit: Γ = 7°, ρ = 80%)")
 
     # Side-by-side gallery at a common scale (mean radius = 1 for every shape)
     lim = max(np.abs(v).max() for _, v, _ in gallery)
     fig = plt.figure(figsize=(4 * len(gallery), 4.4))
     for i, (shape, verts, faces) in enumerate(gallery):
         ax = fig.add_subplot(1, len(gallery), i + 1, projection="3d")
-        draw(ax, verts, faces, lim, label(shape))
+        draw(ax, verts, faces, lim, label(shape, verts))
     fig.suptitle("Gaussian random spheres: increasing σ (all else fixed, same scale)",
                  fontsize=12, y=0.98)
     path = IMG_DIR / "gallery_sigma.png"

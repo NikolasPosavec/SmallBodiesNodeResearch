@@ -66,8 +66,12 @@ The shape is set in a small text file, `GS-input.in`:
 The mesh comes out with mean radius *a* = 1. Its physical size is set later in
 sirismp (Section 3).
 
+Each image is also labelled with the two quantities your paper uses (Section 3):
+the **correlation angle Γ**, which ν and the degree range set, and the
+**roughness ratio ρ**, which σ mostly sets.
+
 **Effect of σ.** Same seed, ν = 4, degrees 2–10, only σ changes, all drawn to the
-same scale:
+same scale. Γ stays at 27° while ρ grows from 5% to 135%:
 
 ![Gaussian random spheres with sigma 0.01, 0.1, 0.2, 0.3](img/gallery_sigma.png)
 
@@ -89,20 +93,80 @@ l_max hardly mattered at ν = 4, and l_min = 1 behaved almost like a sphere.
 
 ## 3. From the paper to the inputs
 
-> **TODO: confirm against paper.** The symbols below are the standard
-> Gaussian-random-sphere notation (Muinonen et al.). They still need checking
-> against the definitions in your paper before this table is final.
+Paper: G. Ito, L. Kolokolova, D. Petrov, K. M. Pitman (2022), *Packed media
+radiative-transfer modeling with Gaussian particles*, JQSRT 291, 108320,
+Section 2.3, Eqs. (1)–(7).
 
-| Paper symbol / meaning | GS or SIRIS parameter | File | Example value | Status |
-|---|---|---|---|---|
-| **σ**, relative standard deviation of the radial distance | `sig` (line 6) | `GS-input.in` | 0.2 | TODO: confirm against paper |
-| **ν**, power-law index of the covariance function (c_l ∝ l^−ν) | `nuc` (line 7) | `GS-input.in` | 4 | TODO: confirm against paper |
-| **l_min … l_max**, degree range of the series | lines 8 and 9 | `GS-input.in` | 2 … 10 | TODO: confirm against paper |
-| random realization (no symbol; which particle of the ensemble) | seed (line 5) | `GS-input.in` | 1 | TODO: confirm against paper |
-| **a**, mean radius → **size parameter x = 2πa/λ** | `mesh_scale` (multiplies the unit-radius mesh) | `input.in` | 20 | TODO: confirm against paper |
-| **λ**, wavelength | `wavelen` | `input.in` | 6.2832 (= 2π) | TODO: confirm against paper |
-| **m = n + ik**, complex refractive index | `material1 n k …` | `input.in` | `material1 1.743 0.066 0` | TODO: confirm against paper |
-| solid (homogeneous) particle: no internal scatterers | third field of `material1` = **0** (diffuse inclusions off) | `input.in` | `0` | TODO: confirm against paper |
+The paper and GS use the same Gaussian-random-sphere model (Muinonen), but
+parameterize it differently:
+- The paper describes a particle by its **correlation angle Γ** and
+  **roughness ratio ρ**.
+- GS takes **σ** and a **power-law** covariance (ν, l_min, l_max).
+
+The table gives the translation. Sections A–C below explain the three rows that
+are not a direct copy.
+
+| Paper symbol / meaning | GS or SIRIS parameter | File | Example value |
+|---|---|---|---|
+| **R₀**, mean particle radius (Eq. 1) | `mesh_scale` (GS mesh has mean radius 1) | `input.in` | 20 (= x when `wavelen` = 2π) |
+| **λ**, wavelength | `wavelen` (same units as `mesh_scale`) | `input.in` | 2π, i.e. x = 2πR₀/λ. Red filter λ = 0.65 µm, so x = 20 ↔ R₀ = 2.07 µm |
+| **x = 2πR₀/λ**, size parameter | `mesh_scale` with `wavelen 6.283185307179586` | `input.in` | 20 |
+| **β**, standard deviation of the radius logarithm (Eq. 1) | GS input **σ** (line 6), with β = √ln(1 + σ²) (see A) | `GS-input.in` | σ = 0.2 ↔ β = 0.198 |
+| **n**, roughness exponent (Eq. 1; n = 1 is the standard model) | no separate input: same shape as GS with β → nβ (see B) | `GS-input.in` | n = 1 |
+| **ρ**, roughness ratio (max R − min R)/R₀ × 100% (Eq. 7) | not an input: measured on the mesh; raise σ to raise ρ (see B) | `GS-input.in` (σ) | σ 0.2 → ρ = 90% |
+| **c_l**, Legendre coefficients of the covariance (Eq. 5) | power law c_l ∝ l^−ν on l_min…l_max (lines 7–9) (see C) | `GS-input.in` | ν 4, degrees 2–10 |
+| **Γ**, correlation angle (Eqs. 5–6) | not an input: follows from ν, l_min, l_max (see C) | `GS-input.in` | ν 4, degrees 2–10 → Γ ≈ 27° |
+| **a_l,m, b_l,m**, random coefficients (Eqs. 2–3): one realization | `seed` (line 5) | `GS-input.in` | 1 |
+| **m = n + ik**, complex refractive index | `material1 n k 0` | `input.in` | `material1 1.743 0.066 0` |
+| solid (homogeneous) particle, no internal structure | third field of `material1` = **0** (internal scatterers off) | `input.in` | `0` |
+
+**A. β and σ.** GS follows Muinonen (1996). Its input σ is the relative
+standard deviation of the radius, and it uses β = √ln(1 + σ²), the standard
+deviation of ln R, in r = a·exp(s − β²/2). This β matches the paper's text and
+Eq. (1). The paper's Eq. (4) as printed, σ² = log(1 + β²), has the two symbols
+the other way round. Either way the numbers are almost equal for the values used
+here: σ = 0.2 gives β = 0.198, and σ = 0.3 gives β = 0.294.
+
+**B. Roughness exponent n and ratio ρ.** Multiplying the exponent by n,
+R₀·exp[n(s − β²/2)], gives exactly the same shape as a standard Gaussian
+particle with β replaced by nβ. It differs only by an overall size factor,
+which `mesh_scale` sets anyway. So in GS, n is reproduced by raising σ to
+σ = √(exp(n²β²) − 1); no separate input is needed. The paper reports ρ rather
+than n or β. ρ is a property of the finished mesh, so the practical recipe is
+to choose Γ (C) and then raise σ until the mesh has the target ρ.
+`docs/render_particles.py` prints Γ and ρ on every particle image.
+
+**C. Correlation angle Γ.** The paper's c_l (Eq. 5, a Gaussian correlation with
+all degrees from 0 up) and GS's power law are different functions. Both have a
+correlation length ℓ = 1/√(Σ c_l l(l+1)/2), which GS computes internally, and
+Γ = 2 arcsin(ℓ/2). Computing ℓ from Eq. (5) returns exactly the Γ that went in
+(checked for 7°, 20°, 50° and 90°), so Γ is the common quantity:
+
+| GS settings | Γ | Note |
+|---|---|---|
+| ν 4, degrees 2–10 (screening particle and gallery) | 27° | |
+| ν 4, degrees 10–30 (Danielle's batch particle) | 5.6° | |
+| ν 0.5, degrees 2–20 | 7° | the paper's best fit for Rhea and Tethys |
+| ν 3, degrees 2–20 | 20° | |
+| ν 4, degrees 1–10 | 53° | Γ above 34° needs l_min = 1 |
+
+With l_min = 2, Γ cannot exceed 34°. The same Γ does not mean the same
+coefficients, though. The paper's Γ = 7° spectrum peaks near l = 8, with 95% of
+the variance by l = 20, while a GS power law always peaks at l_min. An exact
+match would need Eq. (5) added to GS as a covariance option; that is a small
+change in `src/sirisgaussiansphere.f` and has not been done.
+
+**The paper's best-fit particle in GS** (Γ = 7°, ρ = 80%): σ 0.125, ν 0.5,
+degrees 2–20, 40 rows per octant (finer mesh to resolve degree 20). This gives
+Γ ≈ 7° and ρ = 81% (78–81% over seeds 1–3):
+
+<img src="img/paper_bestfit_approx_sigma0.125_nu0.5_l2-20_seed1.png" width="320" alt="GS approximation of the paper's best-fit particle">
+
+**Different scattering method.** The paper computes scattering by Gaussian
+particles with the Sh-matrix method, an exact wave-optics method in the T-matrix
+family. SIRIS uses geometric optics. The shape model is shared, but the results
+are only comparable for particles much larger than the wavelength. The paper's
+particles (R₀ ≈ 2 µm at λ ≈ 1–3.5 µm, x ≈ 3–13) are in the wave regime.
 
 **Size rule.** sirismp only uses the ratio of particle size to wavelength.
 - If you give a real wavelength (e.g. `wavelen 0.65` for 0.65 µm), then
@@ -153,7 +217,11 @@ cd some_run_folder
 
 `screening/run_screening.py` builds one fixed particle (the shape settings are
 at the top of the script) and runs every material in `screening/materials.csv`
-(columns `name, n, k, source`) as a solid particle:
+(columns `name, n, k, source`) as a solid particle. The 12 materials and their
+red-filter (λ = 0.65 µm) values come from the
+[cosmicdust.astro.umd.edu materials table](https://cosmicdust.astro.umd.edu/documentation/materials)
+(reproduced from Ivanova et al. 2019). `source` names the original reference
+for each one.
 
 ```bash
 python3 screening/run_screening.py            # all materials, 20k rays, 5° bins
@@ -213,7 +281,7 @@ Example: Iron-rich olivine (fayalite), screening particle, 20k rays, 5° bins.
 ### Screening results (Nov 18, 2026)
 
 Screening particle, x = 20, solid, 20,000 rays, 5° bins, 12 materials (red-filter
-n, k from Danielle's list). Lines are coloured by the absorption index k, from
+n, k from the cosmicdust.astro.umd.edu table, which match Danielle's values exactly). Lines are coloured by the absorption index k, from
 light (transparent) to dark (strongly absorbing):
 
 ![Polarization vs angle for all materials](img/screening_pol_overlay.png)

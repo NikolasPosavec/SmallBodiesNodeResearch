@@ -1,13 +1,13 @@
 name,n,k,source
-Halley-like dust,1.98,0.48,danielle_repo
-Amorphous silicate (forsterite),1.677,0.0044,danielle_repo
-Water ice,1.308,1.43e-8,danielle_repo
-Carbon dioxide ice,1.41,1.05e-6,danielle_repo
-Iron-rich pyroxene,1.675,0.0212,danielle_repo
-Olivine,1.743,0.066,danielle_repo
-Amorphous carbon,2.14,0.805,danielle_repo
-Pyrrhotite (FeS),1.70,1.86,danielle_repo
-Iron-rich olivine (fayalite),1.85,0.00077,danielle_repo
-Cosmic organic refractory,1.98,0.2677,danielle_repo
-Tholin ice,1.540,0.0012,danielle_repo
-Titan tholins,1.557,0.0009,danielle_repo
+Halley-like dust,1.98,0.48,cosmicdust.astro.umd.edu red filter (Ivanova et al. 2019 table); Kimura et al. (2003)
+Amorphous silicate (forsterite),1.677,0.0044,cosmicdust.astro.umd.edu red filter (Ivanova et al. 2019 table); Scott and Duley (1996)
+Water ice,1.308,1.43e-8,cosmicdust.astro.umd.edu red filter (Ivanova et al. 2019 table); Warren (1984)
+Carbon dioxide ice,1.41,1.05e-6,cosmicdust.astro.umd.edu red filter (Ivanova et al. 2019 table); Warren (1986)
+Iron-rich pyroxene,1.675,0.0212,cosmicdust.astro.umd.edu red filter (Ivanova et al. 2019 table); Dorschner et al. (1995)
+Olivine,1.743,0.066,cosmicdust.astro.umd.edu red filter (Ivanova et al. 2019 table); Dorschner et al. (1995)
+Amorphous carbon,2.14,0.805,cosmicdust.astro.umd.edu red filter (Ivanova et al. 2019 table); Rouleau and Martin (1991)
+Pyrrhotite (FeS),1.70,1.86,cosmicdust.astro.umd.edu red filter (Ivanova et al. 2019 table); Egan and Hilgeman (1977)
+Iron-rich olivine (fayalite),1.85,0.00077,cosmicdust.astro.umd.edu red filter (Ivanova et al. 2019 table); Fabian et al. (2001)
+Cosmic organic refractory,1.98,0.2677,cosmicdust.astro.umd.edu red filter (Ivanova et al. 2019 table); Li and Greenberg (1997)
+Tholin ice,1.540,0.0012,cosmicdust.astro.umd.edu red filter (Ivanova et al. 2019 table); Khare et al. (2003)
+Titan tholins,1.557,0.0009,cosmicdust.astro.umd.edu red filter (Ivanova et al. 2019 table); Ramirez et al. (2002)

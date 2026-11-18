@@ -257,7 +257,8 @@ def is_done(run_dir, params):
     if not pj.exists() or not (run_dir / "outputS.out").exists():
         return False
     old = json.loads(pj.read_text())
-    return all(old.get(k) == v for k, v in params.items())
+    # "source" is bookkeeping only; changing it must not trigger a rerun
+    return all(old.get(k) == v for k, v in params.items() if k != "source")
 
 
 def run_one(mat, mesh, runs_dir, nrays, nbins, shape, mesh_hash, force, counter):
