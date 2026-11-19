@@ -1,0 +1,17 @@
+15 cases, Iron-rich pyroxene, 100,000 rays, 4 parallel
+sigma_0.01      ok            56 s  -> screening/param_effects/sigma_0.01
+sigma_0.1       ok            89 s  -> screening/param_effects/sigma_0.1
+baseline        ok           119 s  -> screening/param_effects/baseline
+sigma_0.3       ok           124 s  -> screening/param_effects/sigma_0.3
+lmin_1          ok            70 s  -> screening/param_effects/lmin_1
+nu_6            ok            92 s  -> screening/param_effects/nu_6
+lmax_5          ok            97 s  -> screening/param_effects/lmax_5
+nu_2            ok           264 s  -> screening/param_effects/nu_2
+nu_1            ok           392 s  -> screening/param_effects/nu_1
+lmin_4          ok           273 s  -> screening/param_effects/lmin_4
+seed_2          ok           146 s  -> screening/param_effects/seed_2
+seed_3          ok            87 s  -> screening/param_effects/seed_3
+lmax_20         ok           228 s  -> screening/param_effects/lmax_20
+seed_4          ok           154 s  -> screening/param_effects/seed_4
+paper_bestfit   ok          1782 s  -> screening/param_effects/paper_bestfit
+finished in 2281 s; 0 failed 

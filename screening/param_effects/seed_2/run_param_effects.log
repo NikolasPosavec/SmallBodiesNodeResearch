@@ -1,0 +1,10 @@
+[22:31:19] shape: {'sigma': 0.2, 'power_law': 4.0, 'lmin': 2, 'lmax': 10, 'seed': 2, 'rows_per_octant': 30}
+[22:31:19] mesh:  screening/param_effects/seed_2/shape/particle.off  sha256 fb7dcae9d047
+[22:31:19] 1 materials, 100000 rays, 36 bins (5 deg), x = 20, 1 parallel jobs
+[22:31:19] start Iron-rich pyroxene  (n=1.675, k=0.0212)
+[22:33:44] done  Iron-rich pyroxene  146 s  [1/1 new runs]
+[22:33:44] finished in 146 s; 0 failed
+[22:33:44] results: screening/param_effects/seed_2/screening_results.csv
+
+material                             max pol  @deg  min pol  @deg
+Iron-rich pyroxene                     0.577    85   -0.002   175

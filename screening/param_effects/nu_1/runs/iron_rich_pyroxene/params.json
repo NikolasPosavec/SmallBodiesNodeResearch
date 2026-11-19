@@ -1,0 +1,29 @@
+{
+  "material": "Iron-rich pyroxene",
+  "n": 1.675,
+  "k": 0.0212,
+  "source": "cosmicdust.astro.umd.edu red filter (Ivanova et al. 2019 table); Dorschner et al. (1995)",
+  "nrays": 100000,
+  "nbins": 36,
+  "size_parameter": 20,
+  "wavelen": 6.283185307179586,
+  "ray_seed": 12345,
+  "solid": true,
+  "shape": {
+    "sigma": 0.2,
+    "power_law": 1.0,
+    "lmin": 2,
+    "lmax": 10,
+    "seed": 1,
+    "rows_per_octant": 30
+  },
+  "mesh_sha256": "d0e052f18b4810ed8b2b1f6cb977f84c13d905c61cfaa84e230eaa72dff18964",
+  "siris_fixed": {
+    "max_scattering": 200,
+    "killswitch_start": 70,
+    "I_cutoff_limit": 1e-07,
+    "force_interaction": 1,
+    "beam_radius": -1
+  },
+  "runtime_s": 391.6
+}

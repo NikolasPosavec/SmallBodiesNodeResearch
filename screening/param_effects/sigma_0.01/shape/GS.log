@@ -1,0 +1,11 @@
+ 
+Input read from file 'GS-input.in':
+  number of samples: 1
+  random generator seed: 1
+  radius relative standard deviation: 0.100000E-01
+  power law index in correlation function: 4.000    
+  min and max orders in correlation series: 2, 10
+  number of triangle rows per octant: 30
+  output formats selected:  OFF
+ 
+Sample 1, volume  4.18299    

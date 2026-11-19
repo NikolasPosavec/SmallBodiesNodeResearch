@@ -1,0 +1,2 @@
+material,n,k,max_pol,angle_max_pol,min_pol,angle_min_pol,S11_0,S11_180,Q_abs,Q_sca,nrays,nbins,source,run_dir,status,error
+Iron-rich pyroxene,1.675,0.0212,0.505725,85,0.00181132,175,8.06353,0.363356,0.709209,0.290756,100000,36,cosmicdust.astro.umd.edu red filter (Ivanova et al. 2019 table); Dorschner et al. (1995),screening/param_effects/sigma_0.3/runs/iron_rich_pyroxene,ok,
