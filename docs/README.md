@@ -382,3 +382,5 @@ light through. Full numbers: `screening/shape_effect.csv`.
 | `screening/shape_effect.csv` | near-sphere vs irregular comparison per material |
 | `docs/render_particles.py` | particle images in `docs/img/` |
 | `docs/plot_results.py` | screening plots in `docs/img/` |
+| `screening/run_param_effects.py` | one-shape-parameter-at-a-time runs (pyroxene, 100k rays) in `screening/param_effects/` |
+| `docs/plot_param_effects.py` | parameter-effect plots in `docs/img/` and `screening/param_effects/summary.csv` |

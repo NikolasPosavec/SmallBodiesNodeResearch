@@ -5,6 +5,8 @@ Makes, in docs/img/:
   - one PNG per gallery shape: sigma = 0.01, 0.1, 0.2, 0.3, all with the same
     power-law index, degree range and seed (only sigma changes),
   - gallery_sigma.png: the four side by side at the same scale,
+  - gallery_power_law.png, gallery_lmin.png, gallery_lmax.png, gallery_seed.png:
+    the screening particle with one other parameter changed (same scale),
   - the exact particle used in the materials screening
     (read from screening/shape/particle.off),
   - a GS approximation of the best-fit particle of Ito, Kolokolova et al. (2022),
@@ -43,6 +45,16 @@ DANIELLE_SHAPE = {"sigma": 0.01, "power_law": 4, "lmin": 10, "lmax": 30, "seed":
 # Gallery: only sigma varies
 GALLERY_SIGMAS = [0.01, 0.1, 0.2, 0.3]
 GALLERY_BASE = {"power_law": 4.0, "lmin": 2, "lmax": 10, "seed": 1, "rows_per_octant": 30}
+
+# One-parameter galleries around the screening particle (same cases as
+# screening/run_param_effects.py). Values are (parameter value, extra overrides).
+PARAM_GALLERIES = {
+    "power_law": ("power-law index ν", [(1.0, {}), (2.0, {}), (4.0, {}), (6.0, {})]),
+    "lmin": ("minimum degree l_min", [(1, {}), (2, {}), (4, {})]),
+    "lmax": ("maximum degree l_max", [(5, {}), (10, {}), (20, {"rows_per_octant": 40})]),
+    "seed": ("seed (same statistics, different realization)",
+             [(1, {}), (2, {}), (3, {}), (4, {})]),
+}
 
 # GS approximation of the best-fit particle of Ito, Kolokolova et al. (2022),
 # Gamma = 7 deg, rho = 80%: nu 0.5 on degrees 2-20 gives Gamma ~ 7 deg, and
@@ -128,6 +140,19 @@ def save_single(verts, faces, shape, path, note=None):
     print(f"wrote {path.relative_to(REPO)}")
 
 
+def save_gallery(items, title, path):
+    """Side-by-side shapes at a common scale (mean radius = 1 for every shape)."""
+    lim = max(np.abs(v).max() for _, v, _ in items)
+    fig = plt.figure(figsize=(4 * len(items), 4.4))
+    for i, (shape, verts, faces) in enumerate(items):
+        ax = fig.add_subplot(1, len(items), i + 1, projection="3d")
+        draw(ax, verts, faces, lim, label(shape, verts))
+    fig.suptitle(title, fontsize=12, y=0.98)
+    fig.savefig(path, dpi=150, bbox_inches="tight", facecolor="white")
+    plt.close(fig)
+    print(f"wrote {path.relative_to(REPO)}")
+
+
 def main():
     if not GS_EXE.exists():
         sys.exit("GS/GS not found; build it first (make GS)")
@@ -145,18 +170,20 @@ def main():
                     IMG_DIR / f"paper_bestfit_approx_{tag(PAPER_MATCH_SHAPE)}.png",
                     note="(≈ Ito et al. 2022 best fit: Γ = 7°, ρ = 80%)")
 
-    # Side-by-side gallery at a common scale (mean radius = 1 for every shape)
-    lim = max(np.abs(v).max() for _, v, _ in gallery)
-    fig = plt.figure(figsize=(4 * len(gallery), 4.4))
-    for i, (shape, verts, faces) in enumerate(gallery):
-        ax = fig.add_subplot(1, len(gallery), i + 1, projection="3d")
-        draw(ax, verts, faces, lim, label(shape, verts))
-    fig.suptitle("Gaussian random spheres: increasing σ (all else fixed, same scale)",
-                 fontsize=12, y=0.98)
-    path = IMG_DIR / "gallery_sigma.png"
-    fig.savefig(path, dpi=150, bbox_inches="tight", facecolor="white")
-    plt.close(fig)
-    print(f"wrote {path.relative_to(REPO)}")
+    save_gallery(gallery, "Gaussian random spheres: increasing σ (all else fixed, same scale)",
+                 IMG_DIR / "gallery_sigma.png")
+
+    # One parameter at a time around the screening particle
+    with tempfile.TemporaryDirectory() as tmp:
+        for key, (desc, values) in PARAM_GALLERIES.items():
+            row = []
+            for value, extra in values:
+                shape = {**SCREENING_SHAPE, key: value, **extra}
+                verts, faces = make_mesh(shape, Path(tmp) / f"{key}_{value}")
+                row.append((shape, verts, faces))
+            save_gallery(row, f"Changing the {desc}; everything else as the screening particle "
+                              "(σ 0.2, ν 4, degrees 2–10, seed 1), same scale",
+                         IMG_DIR / f"gallery_{key}.png")
 
     # The exact screening particle
     if SCREENING_MESH.exists():
