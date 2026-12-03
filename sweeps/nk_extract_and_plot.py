@@ -19,7 +19,13 @@ Definitions (same as the materials screen, screening/run_screening.py):
     pol < 0, linearly interpolated with the bin before it. Blank if pol never
     goes negative there. With 20k rays / 5 deg bins the per-bin pol noise is
     ~0.015, and the minimum of ~18 noisy bins is ~-1.8 sigma from noise alone, so a
-    branch counts as significant only below -2 sigma (neg_branch_significant).
+    branch would count as significant only below -2 sigma.
+  neg_branch_significant: set to "no" for every run (BACKSCATTER_OVERRULED).
+    n = 1.3 and 1.4 at k = 0 pass the -2 sigma test, but near-twin runs from the
+    screen (same mesh, same ray seed) disagree: water ice (n 1.308) has -0.025
+    at 165 deg vs -0.064 at 175 deg here, CO2 ice (n 1.41) has -0.000 vs -0.035
+    at 170 deg. These are single-bin noise spikes; neg_branch_note says so.
+    The inversion angles therefore are within noise too. The numbers are kept.
   P_min_fwd, angle_P_min_fwd: minimum of pol at angles below angle_P_max
     (the forward-side negative branch seen for the ices in the screen).
   pol_noise_est: per-bin pol noise estimated from this run's own roughness.
@@ -54,6 +60,13 @@ POL_NOISE = 0.0069 * np.sqrt(5)
 # A minimum over ~10-20 noisy bins is about -1.8 sigma from noise alone, so a
 # negative branch counts as significant only below -2 sigma.
 NEG_SIGNIFICANT = -2 * POL_NOISE
+# The backscatter-side branch is overruled as noise for every run (see the
+# docstring): the screen's near-twin runs do not reproduce the -2 sigma dips.
+BACKSCATTER_OVERRULED = True
+OVERRULE_NOTE = ("passes the -2 sigma test but overruled as a single-bin noise spike: "
+                 "screen near-twins (same mesh and ray seed) disagree - water ice n 1.308 "
+                 "gives -0.025 at 165 deg (grid n 1.3: -0.064 at 175 deg), CO2 ice n 1.41 "
+                 "gives -0.000 (grid n 1.4: -0.035 at 170 deg)")
 S11_REL_NOISE = 0.035 * np.sqrt(5)
 BOLD_N = (1.3, 1.6, 1.9)   # the 0.3-step reading of the grid
 
@@ -72,7 +85,8 @@ plt.rcParams.update({
 })
 
 COLUMNS = ["n", "k", "k_sirismp", "P_max", "angle_P_max", "P_min", "angle_P_min",
-           "inversion_angle", "neg_branch_significant", "P_min_fwd", "angle_P_min_fwd",
+           "inversion_angle", "neg_branch_significant", "neg_branch_note",
+           "P_min_fwd", "angle_P_min_fwd",
            "S11_180", "S11_0", "Q_abs", "Q_sca", "pol_noise_est", "runtime_s", "run"]
 
 
@@ -113,11 +127,19 @@ def summarize(theta, s11, s12):
     q = pol[1:-1]
     resid = q[1:-1] - (q[:-2] + q[1:-1] + q[2:]) / 3
     noise_est = np.sqrt(1.5) * np.sqrt(np.mean(resid ** 2))
+    passes_2sigma = bool(pol[i_min] < NEG_SIGNIFICANT)
+    if pol[i_min] >= 0:
+        note = "no negative values"
+    elif passes_2sigma and BACKSCATTER_OVERRULED:
+        note = OVERRULE_NOTE
+    else:
+        note = "within noise (not below -2 sigma)"
     return {
         "P_max": pol[i_max], "angle_P_max": theta[i_max],
         "P_min": pol[i_min], "angle_P_min": theta[i_min],
         "inversion_angle": inversion,
-        "neg_branch_significant": bool(pol[i_min] < NEG_SIGNIFICANT),
+        "neg_branch_significant": passes_2sigma and not BACKSCATTER_OVERRULED,
+        "neg_branch_note": note,
         "P_min_fwd": pol[i_fwd], "angle_P_min_fwd": theta[i_fwd],
         "pol_noise_est": noise_est,
         "S11_0": s11[0], "S11_180": s11[-1],
@@ -335,20 +357,26 @@ def fig4(runs, path):
     colors = k_colors(ks)
     fig, (a1, a2, a3) = plt.subplots(1, 3, figsize=(15, 4.3))
     not_sig = lambda key: (lambda r: r[key] > NEG_SIGNIFICANT)   # noqa: E731
+    back_not_sig = lambda r: not r["neg_branch_significant"]      # noqa: E731
     for ax in (a1, a3):
         ax.axhspan(-POL_NOISE, POL_NOISE, color="#ecebe7", lw=0, zorder=0)
         ax.axhline(0, color=MUTED, lw=0.8, zorder=1)
         ax.set_ylim(-0.08, 0.17)
-    lines_vs_n(a1, runs, "P_min", ks, colors, hollow=not_sig("P_min"))
+    lines_vs_n(a1, runs, "P_min", ks, colors, hollow=back_not_sig)
     a1.set_ylabel("min(−S12/S11) at angles ≥ 90°")
-    a1.set_title("backscatter side", color=INK, fontsize=10.5)
-    lines_vs_n(a2, runs, "inversion_angle", ks, colors, hollow=not_sig("P_min"))
+    a1.set_title("backscatter side (all within noise)", color=INK, fontsize=10.5)
+    if BACKSCATTER_OVERRULED:
+        a1.text(0.97, 0.03, "n = 1.3 / 1.4 dips are single-bin spikes: water ice (n 1.308)\n"
+                "gives −0.025, CO₂ ice (n 1.41) −0.000 on the same particle",
+                transform=a1.transAxes, fontsize=7.5, color=MUTED, ha="right", va="bottom")
+    lines_vs_n(a2, runs, "inversion_angle", ks, colors, hollow=back_not_sig)
     a2.set_ylabel("inversion angle (deg)")
-    a2.set_title("inversion angle (k = 0 only)", color=INK, fontsize=10.5)
+    a2.set_title("backscatter inversion angle (k = 0; within noise)", color=INK, fontsize=10.5)
     missing = [r for r in runs if np.isnan(r["inversion_angle"])]
     if missing:
-        a2.text(0.03, 0.97, f"{len(missing)} of {len(runs)} runs never go negative "
-                "after P_max (no point)", transform=a2.transAxes, fontsize=8, color=MUTED, va="top")
+        a2.text(0.5, 0.03, f"{len(missing)} of {len(runs)} runs never go negative "
+                "after P_max (no point)", transform=a2.transAxes, fontsize=8, color=MUTED,
+                ha="center", va="bottom")
     k0 = [r for r in runs if r["k"] == 0]   # for k > 0 the "minimum" is just the 5 deg bin (positive)
     lines_vs_n(a3, k0, "P_min_fwd", [0.0], colors, hollow=not_sig("P_min_fwd"))
     a3.set_ylim(-0.08, 0.05)
@@ -356,7 +384,7 @@ def fig4(runs, path):
     a3.set_title("forward side, before P_max (k = 0 only)", color=INK, fontsize=10.5)
     a1.legend(loc="upper left", fontsize=8.5)
     fig.suptitle("Negative polarization vs n   (grey band: ±1σ noise at 20k rays / 5° bins; "
-                 "open markers: not below −2σ)",
+                 "open markers: within noise)",
                  x=0.06, ha="left", color=INK, fontsize=12)
     fig.tight_layout()
     fig.savefig(path, dpi=150, bbox_inches="tight", facecolor="white")
