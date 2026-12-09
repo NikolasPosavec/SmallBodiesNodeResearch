@@ -4,6 +4,8 @@ Build and render the Γ/ρ sweep particles (settings from find_settings.py).
 For every row of settings.csv this runs GS into sweeps/gamma_rho/shapes/<name>/
 (GS-input.in + particle.off: these are the meshes sirismp will use), then draws:
 
+  plots/yardstick_particles.png
+      the Γ 7°, ρ 80% particle with GS seeds 1, 2, 3 (σ re-tuned per seed).
   plots/particles_grid.png
       Ito, Kolokolova et al. (2022) layout: left column the Γ series
       (Γ = 7 ... 50°, ρ ≈ 80%), right column the ρ series (Γ = 7°,
@@ -29,7 +31,7 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
 sys.path.insert(0, str(REPO / "docs"))
-from render_particles import draw, make_mesh  # noqa: E402
+from render_particles import draw, gs_input_text, make_mesh, read_off  # noqa: E402
 
 SETTINGS = HERE / "settings.csv"
 SHAPES = HERE / "shapes"
@@ -38,7 +40,7 @@ PLOTS = HERE / "plots"
 
 def shape_name(row):
     name = f"G{int(row['target_gamma_deg']):02d}_R{int(float(row['target_rho_pct'])):03d}"
-    return name + ("_centroid" if row["rho_measured_from"] == "centroid" else "")
+    return name + (f"_seed{row['seed']}" if int(row["seed"]) != 1 else "")
 
 
 def shape_dict(row):
@@ -59,9 +61,18 @@ def main():
     meshes = {}
     for row in rows:
         name = shape_name(row)
-        if name not in meshes:
+        if name in meshes:
+            continue
+        mesh = SHAPES / name / "particle.off"
+        gs_in = SHAPES / name / "GS-input.in"
+        # Existing meshes are only read (sirismp runs may be copying them);
+        # GS is rerun only if the mesh is missing or its settings changed.
+        if mesh.exists() and gs_in.exists() and gs_in.read_text() == gs_input_text(
+                {"rows_per_octant": 30, **shape_dict(row)}):
+            meshes[name] = read_off(mesh)
+        else:
             meshes[name] = make_mesh(shape_dict(row), SHAPES / name)
-            print(f"mesh {name}: {len(meshes[name][1])} faces")
+            print(f"mesh {name}: {len(meshes[name][1])} faces (GS run)")
     PLOTS.mkdir(exist_ok=True)
 
     # --- grid: Γ column | ρ column ---
@@ -88,6 +99,23 @@ def main():
     fig.savefig(out, dpi=110, bbox_inches="tight", facecolor="white")
     plt.close(fig)
     print(f"wrote {out.relative_to(REPO)}")
+
+    # --- yardstick: Γ 7°, ρ 80% with GS seeds 1, 2, 3 ---
+    yard = [r for r in rows if r["series"] == "gamma" and int(r["target_gamma_deg"]) == 7]
+    yard += [r for r in rows if r["series"] == "yardstick"]
+    if len(yard) > 1:
+        lim = max(np.abs(meshes[shape_name(r)][0]).max() for r in yard)
+        fig = plt.figure(figsize=(4.5 * len(yard), 5))
+        for i, row in enumerate(yard):
+            ax = fig.add_subplot(1, len(yard), i + 1, projection="3d")
+            verts, faces = meshes[shape_name(row)]
+            draw(ax, verts, faces, lim, f"GS seed {row['seed']}\n" + panel_title(row))
+        fig.suptitle("Yardstick: same statistics (Γ = 7°, ρ ≈ 80%), different random particles; "
+                     "same scale", fontsize=12, y=1.02)
+        out = PLOTS / "yardstick_particles.png"
+        fig.savefig(out, dpi=120, bbox_inches="tight", facecolor="white")
+        plt.close(fig)
+        print(f"wrote {out.relative_to(REPO)}")
 
 
 if __name__ == "__main__":

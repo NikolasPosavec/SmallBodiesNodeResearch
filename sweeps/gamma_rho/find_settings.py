@@ -5,6 +5,7 @@ of Ito, Kolokolova et al. (2022), for the shape sweep in her parameters.
 Targets
   Γ series at ρ = 80%:  Γ = 7, 10, 15, 20, 30, 50 deg
   ρ series at Γ = 7°:   ρ = 10, 20, 40, 60, 80, 100 %
+  yardstick:            Γ = 7°, ρ = 80% with GS seeds 2 and 3 (seed 1 is above)
 
 Method (uses the Γ and ρ definitions from docs/render_particles.py, commit 3245e115)
   1. Γ depends only on the covariance (ν, l_min, l_max), not on σ or the seed.
@@ -49,9 +50,13 @@ LMAX = 20
 GAMMA_TOL = 2.0   # deg
 RHO_TOL = 5.0     # percentage points
 
-# (series, target Γ, target ρ, ρ measured from "origin" or "centroid")
+# (series, target Γ, target ρ, ρ measured from "origin" or "centroid"[, GS seed])
+# "yardstick": the Γ 7°, ρ 80% particle redrawn with other GS seeds (σ re-tuned
+# so each also has ρ ≈ 80%), to measure how much a different particle with the
+# same statistics changes the scattering.
 TARGETS = ([("gamma", g, 80.0, "origin") for g in (7, 10, 15, 20, 30, 50)]
-           + [("rho", 7, r, "origin") for r in (10.0, 20.0, 40.0, 60.0, 80.0, 100.0)])
+           + [("rho", 7, r, "origin") for r in (10.0, 20.0, 40.0, 60.0, 80.0, 100.0)]
+           + [("yardstick", 7, 80.0, "origin", s) for s in (2, 3)])
 
 
 def lmin_for(gamma):
@@ -132,12 +137,13 @@ def main():
     cache = {}
     with tempfile.TemporaryDirectory() as tmp:
         tmp = Path(tmp)
-        for i, (series, g_target, r_target, about) in enumerate(TARGETS):
+        for i, (series, g_target, r_target, about, *opt) in enumerate(TARGETS):
+            seed = opt[0] if opt else SEED
             lmin = lmin_for(g_target)
             nu = solve_nu(g_target, lmin)
-            base = {"power_law": nu, "lmin": lmin, "lmax": LMAX, "seed": SEED,
+            base = {"power_law": nu, "lmin": lmin, "lmax": LMAX, "seed": seed,
                     "rows_per_octant": ROWS_PER_OCTANT}
-            key = (nu, lmin, r_target, about)
+            key = (nu, lmin, r_target, about, seed)
             if key not in cache:
                 sigma = solve_sigma(base, r_target, tmp / f"t{i}", about)
                 cache[key] = (sigma, *rhos({**base, "sigma": sigma}, tmp / f"final{i}"))
@@ -148,7 +154,7 @@ def main():
                 "series": series,
                 "target_gamma_deg": g_target, "target_rho_pct": r_target,
                 "sigma": sigma, "nu": nu, "lmin": lmin, "lmax": LMAX,
-                "seed": SEED, "rows_per_octant": ROWS_PER_OCTANT,
+                "seed": seed, "rows_per_octant": ROWS_PER_OCTANT,
                 "rho_measured_from": about,
                 "gamma_deg": round(gamma, 2), "rho_pct": round(rho, 1),
                 "rho_origin_pct": round(rho_origin, 1),

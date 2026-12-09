@@ -25,6 +25,8 @@ Usage:
     python3 sweeps/gamma_rho/run_gamma_rho.py                    # all 44 runs at x = 20
     python3 sweeps/gamma_rho/run_gamma_rho.py --list             # status only
     python3 sweeps/gamma_rho/run_gamma_rho.py --x 200 --shapes G07_R080 G20_R080 G50_R080 G07_R010
+    python3 sweeps/gamma_rho/run_gamma_rho.py --shapes G07_R080_seed2 G07_R080_seed3 \
+        --materials "Iron-rich pyroxene" "Water ice"                # 3-seed yardstick
     python3 sweeps/gamma_rho/run_gamma_rho.py --nrays 500 --out /tmp/calib    # timing calibration
 """
 
@@ -60,7 +62,8 @@ RESULT_COLUMNS = ["shape", "series", "gamma_deg", "rho_pct", "material", "n", "k
 
 
 def shape_name(row):
-    return f"G{int(row['target_gamma_deg']):02d}_R{int(float(row['target_rho_pct'])):03d}"
+    name = f"G{int(row['target_gamma_deg']):02d}_R{int(float(row['target_rho_pct'])):03d}"
+    return name + (f"_seed{row['seed']}" if int(row["seed"]) != 1 else "")
 
 
 def read_shapes():
@@ -184,7 +187,8 @@ def main():
     all_mats = {m["name"]: m for m in scr.read_materials(scr.DEFAULT_MATERIALS)}
     mats = [all_mats[m] for m in (args.materials or MATERIALS)]
     shapes = read_shapes()
-    names = args.shapes or list(shapes)
+    # Yardstick shapes (other GS seeds) run only when named with --shapes
+    names = args.shapes or [n for n, r in shapes.items() if r["series"] != "yardstick"]
     runs_dir = args.out.resolve() / f"x{size}"
 
     jobs = []
