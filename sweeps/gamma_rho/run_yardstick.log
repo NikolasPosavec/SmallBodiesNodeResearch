@@ -1,0 +1,11 @@
+[22:23:48] x = 20, 20000 rays, 36 bins, 4 parallel: 4 to run, 0 already done -> sweeps/gamma_rho/runs/x20
+[22:23:48] start G07_R080_seed2__iron_rich_pyroxene
+[22:23:48] start G07_R080_seed2__water_ice
+[22:23:48] start G07_R080_seed3__iron_rich_pyroxene
+[22:23:48] start G07_R080_seed3__water_ice
+[22:25:21] done  G07_R080_seed2__water_ice  93 s  [1/4]
+[22:25:38] done  G07_R080_seed3__water_ice  110 s  [2/4]
+[22:30:57] done  G07_R080_seed2__iron_rich_pyroxene  429 s  [3/4]
+[22:31:40] done  G07_R080_seed3__iron_rich_pyroxene  472 s  [4/4]
+[22:31:40] finished in 472 s; 0 failed
+[22:31:40] results: 4/4 runs in results_x20.csv

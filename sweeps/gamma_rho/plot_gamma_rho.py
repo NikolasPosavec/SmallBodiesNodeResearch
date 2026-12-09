@@ -232,7 +232,7 @@ def yardstick(data):
             pair = [rms(a["pol"], b["pol"], th) for (_, a), (_, b) in combinations(runs, 2)]
             out[mname] = {"pmax_seeds": pm, "pmax_range": max(pm) - min(pm),
                           "rms_pair_mean": float(np.mean(pair))}
-            ax.text(0.02, 0.04, f"P_max {', '.join(f'{v:.3f}' for v in pm)}\n"
+            ax.text(0.02, 0.86, f"P_max {', '.join(f'{v:.3f}' for v in pm)}\n"
                     f"mean pairwise rms difference {np.mean(pair):.3f}",
                     transform=ax.transAxes, fontsize=8, color=INK2)
     fig.suptitle("Yardstick: same statistics, different particle (x = 20)", color=INK)
