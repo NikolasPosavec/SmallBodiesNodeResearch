@@ -204,12 +204,14 @@ def fig2(shapes, data):
                         va="center", fontsize=8, color=INK2)
         ax.set_xlabel(xl)
     axes[0].set_ylabel("P_max = max(−S12/S11)")
-    axes[0].legend(fontsize=9, loc="lower left")
+    # Legend in one row under the panels, so it doesn't cover the low ice points.
+    handles, labels = axes[0].get_legend_handles_labels()
+    fig.legend(handles, labels, fontsize=9, loc="lower center", ncol=len(labels))
     for ax in axes:
         ax.margins(x=0.15)
     fig.suptitle(f"Maximum polarization at x = 20 (shading ±{NOISE} = noise per 5° bin)",
                  color=INK)
-    fig.tight_layout()
+    fig.tight_layout(rect=(0, 0.06, 1, 1))
     save(fig, "fig2_pmax_x20.png")
 
 
