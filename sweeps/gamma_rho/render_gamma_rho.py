@@ -85,12 +85,12 @@ def main():
             verts, faces = meshes[shape_name(row)]
             draw(ax, verts, faces, lim, panel_title(row))
             if i == 0:
-                ax.text2D(0.5, 1.22, head, transform=ax.transAxes, ha="center",
+                ax.text2D(0.5, 1.17, head, transform=ax.transAxes, ha="center",
                           fontsize=13, weight="bold")
     fig.suptitle("Gaussian particles in the parameters of Ito, Kolokolova et al. (2022)\n"
                  "GS seed 1, 40 rows/octant, same scale; Γ tolerance ±2°, ρ ±5%",
                  fontsize=12, y=0.995)
-    fig.subplots_adjust(top=0.955, hspace=0.35, wspace=0.05)
+    fig.subplots_adjust(top=0.94, hspace=0.35, wspace=0.05)
     out = PLOTS / "particles_grid.png"
     fig.savefig(out, dpi=110, bbox_inches="tight", facecolor="white")
     plt.close(fig)
