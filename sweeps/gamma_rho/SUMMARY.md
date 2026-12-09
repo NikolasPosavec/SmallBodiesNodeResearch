@@ -3,6 +3,24 @@
 For the Dec 10 meeting. Particles follow Ito, Kolokolova et al. (2022): correlation
 angle Γ and roughness ratio ρ, instead of the single-GS-parameter sweep of Nov 18.
 
+## Main result: shape matters or not depending on material and size together, through 2kx
+
+- **Pyroxene's shape spread** (range of P_max over the size shapes) falls from **0.31
+  at x = 20 to 0.033 at x = 200 and 0.008 at x = 2000**, where every shape sits on
+  the Fresnel single-reflection curve. Olivine is already on that curve at x = 200,
+  and carbon is flat at every size.
+- So shape matters only while light can get through the grain. 2kx, the absorption
+  optical depth over one radius, combines material (k) and size (x) into one number.
+  Once 2kx is about 25 or more, the grain acts like its surface reflection and shape
+  no longer matters (section 3).
+- **Water ice gives the same result at every size, but that is a limitation of ray
+  optics, not a result about ice.** With no absorption, ray optics has no length
+  scale, so size cannot matter. Her wave-optics (Sh-matrix) results would be needed
+  to see how ice changes with size.
+- At x = 20, shape matters a lot for every material except carbon (section 1). One
+  of those x = 20 effects, the pyroxene jump between Γ 7° and 15°, may be a
+  ray-optics artifact (see the Caveats).
+
 ## What was run
 
 - **Shapes (11):** a Γ series at ρ ≈ 80% (Γ = 7°, 10°, 15°, 20°, 30°, 50°) and a
@@ -43,6 +61,10 @@ Figures: `plots/fig1_pol_x20.png` (curves), `plots/fig2_pmax_x20.png` (P_max).
 - **Pyroxene:** the Γ effect is concentrated at small Γ. P_max rises from 0.35
   (Γ 7°) to 0.65 (Γ 15°) and is flat after that (0.62–0.66, within the seed-to-seed
   spread). In the ρ series it peaks at ρ 20% (0.71), then falls to 0.31 at ρ 100%.
+  - **The Γ 7° → 15° jump (0.35 → 0.65) may be a ray-optics artifact.** The Γ 7°
+    bumps are about 0.4 λ across at x = 20, too small for ray optics to handle
+    properly, so this jump is the result most in need of a check against her
+    Sh-matrix calculations.
 - **Olivine:** a smaller version of pyroxene. The lowest P_max is at the roughest
   particles (Γ 7°, high ρ).
 - **Water ice:** P_max grows with smoothness (large Γ, small ρ). Smooth ice grains
@@ -81,7 +103,7 @@ Yes, once the grain absorbs strongly. At x = 20 (range of P_max over all 11 shap
 2kx = 4πk·a/λ is the absorption optical depth over one grain radius (light is
 attenuated by e^(−2kx) per radius). Prediction: pyroxene and olivine move to the
 Fresnel single-reflection curve and lose their shape dependence as x grows; water
-ice keeps it at every size; carbon stays flat. Measured on the 4 size shapes
+ice cannot change with size in ray optics; carbon stays flat. Measured on the 4 size shapes
 (`plots/fig4_pmax_sizes.png`, `plots/fig5_pol_sizes.png`):
 
 | Material | x | 2kx | P_max (Γ7 ρ80, Γ20, Γ50, Γ7 ρ10) | P_max range | rms from Fresnel (mean) |
@@ -103,9 +125,11 @@ ice keeps it at every size; carbon stays flat. Measured on the 4 size shapes
   at 60–65°).
 - **Olivine** is already on the Fresnel curve at x = 200 (2kx = 26).
 - **Water ice** is unchanged by size: the polarization curves at x = 20 and x = 200
-  are identical, and x = 2000 differs by at most 0.003. Ray optics has no length
-  scale when nothing is absorbed, so size cannot matter. Its shape dependence (P_max
-  0.09 to 0.46) is the same at every size.
+  are identical, and x = 2000 differs by at most 0.003. **This is a limitation of
+  ray optics, not a result about ice.** Ray optics has no length scale when nothing
+  is absorbed, so size cannot matter, and the x = 20 shape dependence (P_max 0.09 to
+  0.46) is simply repeated at every size. Her wave-optics results would be needed
+  to see size effects for ice.
 - **Carbon** is flat at every size; x = 200 and 2000 agree to within 0.001.
 - **Threshold:** the shape dependence is gone (spread under 0.01, i.e. under the
   noise) by 2kx ≈ 25, mostly gone at 2kx ≈ 8.5, and still large at 2kx ≈ 3
@@ -130,7 +154,11 @@ folders are identical placeholder copies.
   2000 than at x = 20. At x = 20 the Γ 7° bumps are smaller than the wavelength:
   their correlation length is 0.12 of the radius, which is about 0.4 λ at x = 20,
   4 λ at x = 200 and 40 λ at x = 2000. So **the x = 20 results for Γ 7–10° are the
-  least reliable**. For Γ 50° the scale is about 2.7 λ even at x = 20.
+  least reliable**. For Γ 50° the scale is about 2.7 λ even at x = 20. This is why
+  the pyroxene jump from Γ 7° to 15° is flagged as possibly an artifact.
+- **No size effect for transparent grains.** With k ≈ 0, ray optics is scale-free,
+  so the water ice results are the same at every x by construction. Real ice grains
+  should change with size through wave effects that SIRIS cannot show.
 - **Noise.** Absorbing grains and rough shapes have about ±0.015 per 5° bin (rough
   ice: ±0.009). **Smooth, transparent grains are noisier.** Rerunning three ice
   cases with a different ray seed (`noise_check/`) gave ±0.03 per bin for Γ 7° ρ 10%
@@ -146,13 +174,16 @@ folders are identical placeholder copies.
 
 ## Questions for Dr. Kolokolova
 
-1. For the database, one particle per (Γ, ρ), or an average over 3–5 seeds? Averaging
+1. Can the pyroxene Γ 7° → 15° jump at x = 20 (P_max 0.35 → 0.65) be checked
+   against her Sh-matrix results? The Γ 7° bumps are about 0.4 λ, so it may be a
+   ray-optics artifact.
+2. For the database, one particle per (Γ, ρ), or an average over 3–5 seeds? Averaging
    4 seeds would halve the seed spread measured by the yardstick.
-2. Γ = 50°: keep ρ measured from the origin (her Eq. 7), or from the particle's centre?
+3. Γ = 50°: keep ρ measured from the origin (her Eq. 7), or from the particle's centre?
    (Measured from the centre, ρ 80% cannot be reached with seed 1; it levels off at 77%.)
-3. Since absorbing grains reduce to the Fresnel curve once 2kx ≳ 25, should the
+4. Since absorbing grains reduce to the Fresnel curve once 2kx ≳ 25, should the
    database compute those analytically and spend ray tracing only on low-k materials?
-4. Is it worth adding her Eq. 5 covariance to GS so the particles match hers exactly,
+5. Is it worth adding her Eq. 5 covariance to GS so the particles match hers exactly,
    not just in Γ?
 
 ## Files
