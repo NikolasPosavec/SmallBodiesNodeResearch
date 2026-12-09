@@ -1,0 +1,5 @@
+[23:39:33] mesh screening/shape/particle.off sha256 18f522b6f3e5 (matches screen)  commit 97bd5588129d
+[23:39:33] 1 grid points, 1 to run, 20000 rays, 36 bins, 4 parallel jobs, k=0 passed as 0.0
+[23:39:33] start n1.90_k0.000  (n=1.9, k=0.0)
+[23:40:05] done  n1.90_k0.000  32 s  [1/1]
+[23:40:05] finished in 32 s; 1 run, 0 skipped, 0 failed
