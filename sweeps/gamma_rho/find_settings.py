@@ -17,11 +17,12 @@ Method (uses the Γ and ρ definitions from docs/render_particles.py, commit 324
      only scales it, so ρ grows monotonically with σ; σ is bisected to hit the
      target ρ, then rounded to 3 decimals and the mesh is rebuilt to report the
      ρ actually obtained.
-  3. Γ = 50° extra variant ("centroid ρ"): with l_min = 1 much of the
-     variance goes into degree 1, which mostly shifts the particle off the
-     origin, so origin-ρ overstates the roughness. This variant tunes σ so
-     that ρ measured from the mesh's volume centroid is 80%. Both ρ values
-     are reported for every shape.
+  3. ρ is also reported from the mesh's volume centroid. With l_min = 1
+     (Γ = 50°) much of the variance goes into degree 1, which mostly shifts
+     the particle off the origin: centroid ρ is 38% where origin ρ is 80%.
+     A variant tuned on centroid ρ was tried (Dec 8) and dropped: centroid ρ
+     levels off at 77% (σ 0.875, origin ρ 345%). The sweep uses origin ρ,
+     the paper's Eq. (7). Pass about="centroid" to solve_sigma to tune on it.
 
 Writes sweeps/gamma_rho/settings.csv (one row per target) and prints a table.
 
@@ -50,7 +51,6 @@ RHO_TOL = 5.0     # percentage points
 
 # (series, target Γ, target ρ, ρ measured from "origin" or "centroid")
 TARGETS = ([("gamma", g, 80.0, "origin") for g in (7, 10, 15, 20, 30, 50)]
-           + [("gamma_centroid", 50, 80.0, "centroid")]
            + [("rho", 7, r, "origin") for r in (10.0, 20.0, 40.0, 60.0, 80.0, 100.0)])
 
 
