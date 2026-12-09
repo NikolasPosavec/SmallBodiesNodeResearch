@@ -1,0 +1,31 @@
+{
+  "shape": "G07_R040",
+  "gs": {
+    "sigma": "0.061",
+    "nu": "0.372",
+    "lmin": "2",
+    "lmax": "20",
+    "seed": "1",
+    "rows_per_octant": "40"
+  },
+  "gamma_deg": 7.0,
+  "rho_pct": 39.7,
+  "material": "Water ice",
+  "n": 1.308,
+  "k": 1.43e-08,
+  "nrays": 20000,
+  "nbins": 36,
+  "size_parameter": 20,
+  "wavelen": 6.283185307179586,
+  "ray_seed": 12345,
+  "solid": true,
+  "mesh_sha256": "e955029fad1804775aa8c510405671bd9f6e29101314a078b5ba0d162758672c",
+  "siris_fixed": {
+    "max_scattering": 200,
+    "killswitch_start": 70,
+    "I_cutoff_limit": 1e-07,
+    "force_interaction": 1,
+    "beam_radius": -1
+  },
+  "runtime_s": 184.0
+}

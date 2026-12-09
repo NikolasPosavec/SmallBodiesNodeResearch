@@ -1,0 +1,35 @@
+[22:22:55] x = 200, 20000 rays, 36 bins, 4 parallel: 16 to run, 0 already done -> sweeps/gamma_rho/runs/x200
+[22:22:55] start G50_R080__amorphous_carbon
+[22:22:55] start G20_R080__amorphous_carbon
+[22:22:55] start G07_R010__amorphous_carbon
+[22:22:55] start G07_R080__amorphous_carbon
+[22:23:00] done  G50_R080__amorphous_carbon  5 s  [1/16]
+[22:23:00] start G07_R080__iron_rich_pyroxene
+[22:23:01] done  G20_R080__amorphous_carbon  6 s  [2/16]
+[22:23:01] start G20_R080__iron_rich_pyroxene
+[22:23:01] done  G07_R080__amorphous_carbon  7 s  [3/16]
+[22:23:01] start G50_R080__iron_rich_pyroxene
+[22:23:02] done  G07_R010__amorphous_carbon  7 s  [4/16]
+[22:23:02] start G07_R010__iron_rich_pyroxene
+[22:23:09] done  G50_R080__iron_rich_pyroxene  8 s  [5/16]
+[22:23:09] start G07_R080__olivine
+[22:23:11] done  G20_R080__iron_rich_pyroxene  10 s  [6/16]
+[22:23:11] start G20_R080__olivine
+[22:23:11] done  G07_R010__iron_rich_pyroxene  10 s  [7/16]
+[22:23:11] start G50_R080__olivine
+[22:23:17] done  G50_R080__olivine  5 s  [8/16]
+[22:23:17] start G07_R010__olivine
+[22:23:17] done  G20_R080__olivine  6 s  [9/16]
+[22:23:17] start G07_R080__water_ice
+[22:23:22] done  G07_R080__olivine  13 s  [10/16]
+[22:23:22] start G20_R080__water_ice
+[22:23:24] done  G07_R010__olivine  7 s  [11/16]
+[22:23:24] start G50_R080__water_ice
+[22:23:34] done  G07_R080__iron_rich_pyroxene  34 s  [12/16]
+[22:23:34] start G07_R010__water_ice
+[22:23:59] done  G50_R080__water_ice  35 s  [13/16]
+[22:24:02] done  G20_R080__water_ice  40 s  [14/16]
+[22:24:34] done  G07_R010__water_ice  60 s  [15/16]
+[22:25:08] done  G07_R080__water_ice  111 s  [16/16]
+[22:25:08] finished in 133 s; 0 failed
+[22:25:08] results: 16/16 runs in results_x200.csv

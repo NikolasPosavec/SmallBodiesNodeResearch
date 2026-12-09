@@ -1,0 +1,31 @@
+{
+  "shape": "G30_R080",
+  "gs": {
+    "sigma": "0.129",
+    "nu": "5.188",
+    "lmin": "2",
+    "lmax": "20",
+    "seed": "1",
+    "rows_per_octant": "40"
+  },
+  "gamma_deg": 30.0,
+  "rho_pct": 80.0,
+  "material": "Olivine",
+  "n": 1.743,
+  "k": 0.066,
+  "nrays": 20000,
+  "nbins": 36,
+  "size_parameter": 20,
+  "wavelen": 6.283185307179586,
+  "ray_seed": 12345,
+  "solid": true,
+  "mesh_sha256": "9f90e7515d0a003254d2f2ce6c855d591ab46ad7a9d457bbd75fff60032e65e1",
+  "siris_fixed": {
+    "max_scattering": 200,
+    "killswitch_start": 70,
+    "I_cutoff_limit": 1e-07,
+    "force_interaction": 1,
+    "beam_radius": -1
+  },
+  "runtime_s": 37.2
+}

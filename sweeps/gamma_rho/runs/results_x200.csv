@@ -1,0 +1,17 @@
+shape,series,gamma_deg,rho_pct,material,n,k,size_parameter,max_pol,angle_max_pol,Q_abs,Q_sca,runtime_s,run_dir
+G07_R080,gamma,7.0,80.1,Amorphous carbon,2.14,0.805,200,0.90656,50.0,0.8273232155285951,0.1726767639317354,6.6,sweeps/gamma_rho/runs/x200/G07_R080__amorphous_carbon
+G20_R080,gamma,20.0,79.8,Amorphous carbon,2.14,0.805,200,0.91190,45.0,0.7770163151661927,0.2229836848338041,5.9,sweeps/gamma_rho/runs/x200/G20_R080__amorphous_carbon
+G50_R080,gamma,50.0,80.1,Amorphous carbon,2.14,0.805,200,0.91155,45.0,0.7730859353730725,0.22691406462692973,5.2,sweeps/gamma_rho/runs/x200/G50_R080__amorphous_carbon
+G07_R010,rho,7.0,9.8,Amorphous carbon,2.14,0.805,200,0.91108,45.0,0.773360811110301,0.2266391888897002,6.9,sweeps/gamma_rho/runs/x200/G07_R010__amorphous_carbon
+G07_R080,gamma,7.0,80.1,Iron-rich pyroxene,1.675,0.0212,200,0.96492,60.0,0.9244532534695956,0.07553560748788372,34.1,sweeps/gamma_rho/runs/x200/G07_R080__iron_rich_pyroxene
+G20_R080,gamma,20.0,79.8,Iron-rich pyroxene,1.675,0.0212,200,0.99572,60.0,0.8905817908433533,0.10941818044639925,10.2,sweeps/gamma_rho/runs/x200/G20_R080__iron_rich_pyroxene
+G50_R080,gamma,50.0,80.1,Iron-rich pyroxene,1.675,0.0212,200,0.99782,60.0,0.8853859398182048,0.11461403803005508,7.8,sweeps/gamma_rho/runs/x200/G50_R080__iron_rich_pyroxene
+G07_R010,rho,7.0,9.8,Iron-rich pyroxene,1.675,0.0212,200,0.99751,60.0,0.8853161215168642,0.11468385459901709,9.6,sweeps/gamma_rho/runs/x200/G07_R010__iron_rich_pyroxene
+G07_R080,gamma,7.0,80.1,Olivine,1.743,0.066,200,0.98949,60.0,0.9183843969601185,0.08161188859644299,13.1,sweeps/gamma_rho/runs/x200/G07_R080__olivine
+G20_R080,gamma,20.0,79.8,Olivine,1.743,0.066,200,0.99735,60.0,0.8803132255113587,0.11968677392990919,6.3,sweeps/gamma_rho/runs/x200/G20_R080__olivine
+G50_R080,gamma,50.0,80.1,Olivine,1.743,0.066,200,0.99791,60.0,0.8757415270073616,0.12425847299263845,5.4,sweeps/gamma_rho/runs/x200/G50_R080__olivine
+G07_R010,rho,7.0,9.8,Olivine,1.743,0.066,200,0.99767,60.0,0.8760667782939051,0.12393322170609246,7.1,sweeps/gamma_rho/runs/x200/G07_R010__olivine
+G07_R080,gamma,7.0,80.1,Water ice,1.308,1.43e-08,200,0.08857,110.0,9.224571612700583e-06,0.9999905212199266,110.5,sweeps/gamma_rho/runs/x200/G07_R080__water_ice
+G20_R080,gamma,20.0,79.8,Water ice,1.308,1.43e-08,200,0.22616,65.0,1.0457374497556569e-05,0.9999894715975152,39.6,sweeps/gamma_rho/runs/x200/G20_R080__water_ice
+G50_R080,gamma,50.0,80.1,Water ice,1.308,1.43e-08,200,0.42674,75.0,1.0733426677026485e-05,0.9999892082235331,35.4,sweeps/gamma_rho/runs/x200/G50_R080__water_ice
+G07_R010,rho,7.0,9.8,Water ice,1.308,1.43e-08,200,0.45617,85.0,1.0886321619747899e-05,0.9999890380411712,59.6,sweeps/gamma_rho/runs/x200/G07_R010__water_ice

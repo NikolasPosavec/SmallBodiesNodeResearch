@@ -1,0 +1,31 @@
+{
+  "shape": "G07_R100",
+  "gs": {
+    "sigma": "0.153",
+    "nu": "0.372",
+    "lmin": "2",
+    "lmax": "20",
+    "seed": "1",
+    "rows_per_octant": "40"
+  },
+  "gamma_deg": 7.0,
+  "rho_pct": 100.0,
+  "material": "Amorphous carbon",
+  "n": 2.14,
+  "k": 0.805,
+  "nrays": 20000,
+  "nbins": 36,
+  "size_parameter": 20,
+  "wavelen": 6.283185307179586,
+  "ray_seed": 12345,
+  "solid": true,
+  "mesh_sha256": "f73ee0b054b4efad3a4b6cbf40408fa09a45d49afedb951d52b3734f5ae006a9",
+  "siris_fixed": {
+    "max_scattering": 200,
+    "killswitch_start": 70,
+    "I_cutoff_limit": 1e-07,
+    "force_interaction": 1,
+    "beam_radius": -1
+  },
+  "runtime_s": 21.6
+}

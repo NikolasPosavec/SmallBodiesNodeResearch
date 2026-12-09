@@ -1,0 +1,91 @@
+[21:48:06] x = 20, 20000 rays, 36 bins, 4 parallel: 44 to run, 0 already done -> sweeps/gamma_rho/runs/x20
+[21:48:06] start G07_R080__amorphous_carbon
+[21:48:06] start G10_R080__amorphous_carbon
+[21:48:06] start G20_R080__amorphous_carbon
+[21:48:06] start G15_R080__amorphous_carbon
+[21:48:20] done  G20_R080__amorphous_carbon  14 s  [1/44]
+[21:48:20] start G30_R080__amorphous_carbon
+[21:48:21] done  G15_R080__amorphous_carbon  14 s  [2/44]
+[21:48:21] start G50_R080__amorphous_carbon
+[21:48:22] done  G10_R080__amorphous_carbon  16 s  [3/44]
+[21:48:22] start G07_R010__amorphous_carbon
+[21:48:27] done  G07_R080__amorphous_carbon  21 s  [4/44]
+[21:48:27] start G07_R020__amorphous_carbon
+[21:48:32] done  G50_R080__amorphous_carbon  12 s  [5/44]
+[21:48:32] start G07_R040__amorphous_carbon
+[21:48:33] done  G30_R080__amorphous_carbon  13 s  [6/44]
+[21:48:33] start G07_R060__amorphous_carbon
+[21:48:37] done  G07_R010__amorphous_carbon  15 s  [7/44]
+[21:48:37] start G07_R100__amorphous_carbon
+[21:48:42] done  G07_R020__amorphous_carbon  15 s  [8/44]
+[21:48:42] start G07_R080__iron_rich_pyroxene
+[21:48:47] done  G07_R040__amorphous_carbon  15 s  [9/44]
+[21:48:47] start G10_R080__iron_rich_pyroxene
+[21:48:49] done  G07_R060__amorphous_carbon  16 s  [10/44]
+[21:48:49] start G15_R080__iron_rich_pyroxene
+[21:48:59] done  G07_R100__amorphous_carbon  22 s  [11/44]
+[21:48:59] start G20_R080__iron_rich_pyroxene
+[21:51:38] done  G20_R080__iron_rich_pyroxene  159 s  [12/44]
+[21:51:38] start G30_R080__iron_rich_pyroxene
+[21:52:53] done  G30_R080__iron_rich_pyroxene  75 s  [13/44]
+[21:52:53] start G50_R080__iron_rich_pyroxene
+[21:53:00] done  G15_R080__iron_rich_pyroxene  251 s  [14/44]
+[21:53:00] start G07_R010__iron_rich_pyroxene
+[21:53:51] done  G50_R080__iron_rich_pyroxene  59 s  [15/44]
+[21:53:51] start G07_R020__iron_rich_pyroxene
+[21:54:50] done  G07_R010__iron_rich_pyroxene  110 s  [16/44]
+[21:54:50] start G07_R040__iron_rich_pyroxene
+[21:57:09] done  G10_R080__iron_rich_pyroxene  502 s  [17/44]
+[21:57:09] start G07_R060__iron_rich_pyroxene
+[21:57:45] done  G07_R020__iron_rich_pyroxene  233 s  [18/44]
+[21:57:45] start G07_R100__iron_rich_pyroxene
+[22:01:53] done  G07_R040__iron_rich_pyroxene  423 s  [19/44]
+[22:01:53] start G07_R080__olivine
+[22:07:31] done  G07_R080__olivine  338 s  [20/44]
+[22:07:31] start G10_R080__olivine
+[22:08:02] done  G07_R080__iron_rich_pyroxene  1160 s  [21/44]
+[22:08:02] start G15_R080__olivine
+[22:08:47] done  G07_R060__iron_rich_pyroxene  697 s  [22/44]
+[22:08:47] start G20_R080__olivine
+[22:09:18] done  G15_R080__olivine  76 s  [23/44]
+[22:09:18] start G30_R080__olivine
+[22:09:39] done  G20_R080__olivine  52 s  [24/44]
+[22:09:39] start G50_R080__olivine
+[22:09:50] done  G10_R080__olivine  139 s  [25/44]
+[22:09:50] start G07_R010__olivine
+[22:09:55] done  G30_R080__olivine  37 s  [26/44]
+[22:09:55] start G07_R020__olivine
+[22:10:09] done  G50_R080__olivine  29 s  [27/44]
+[22:10:09] start G07_R040__olivine
+[22:10:28] done  G07_R010__olivine  39 s  [28/44]
+[22:10:28] start G07_R060__olivine
+[22:10:49] done  G07_R020__olivine  53 s  [29/44]
+[22:10:49] start G07_R100__olivine
+[22:11:48] done  G07_R040__olivine  100 s  [30/44]
+[22:11:48] start G07_R080__water_ice
+[22:13:31] done  G07_R060__olivine  183 s  [31/44]
+[22:13:31] start G10_R080__water_ice
+[22:14:44] done  G07_R080__water_ice  176 s  [32/44]
+[22:14:44] start G15_R080__water_ice
+[22:15:20] done  G10_R080__water_ice  108 s  [33/44]
+[22:15:20] start G20_R080__water_ice
+[22:16:04] done  G15_R080__water_ice  79 s  [34/44]
+[22:16:04] start G30_R080__water_ice
+[22:16:29] done  G20_R080__water_ice  69 s  [35/44]
+[22:16:29] start G50_R080__water_ice
+[22:17:10] done  G30_R080__water_ice  66 s  [36/44]
+[22:17:10] start G07_R010__water_ice
+[22:17:33] done  G50_R080__water_ice  64 s  [37/44]
+[22:17:33] start G07_R020__water_ice
+[22:18:23] done  G07_R100__olivine  454 s  [38/44]
+[22:18:23] start G07_R040__water_ice
+[22:18:43] done  G07_R010__water_ice  93 s  [39/44]
+[22:18:43] start G07_R060__water_ice
+[22:19:01] done  G07_R020__water_ice  89 s  [40/44]
+[22:19:01] start G07_R100__water_ice
+[22:21:27] done  G07_R040__water_ice  184 s  [41/44]
+[22:21:46] done  G07_R060__water_ice  183 s  [42/44]
+[22:22:18] done  G07_R100__iron_rich_pyroxene  1473 s  [43/44]
+[22:22:24] done  G07_R100__water_ice  203 s  [44/44]
+[22:22:24] finished in 2058 s; 0 failed
+[22:22:24] results: 44/44 runs in results_x20.csv
