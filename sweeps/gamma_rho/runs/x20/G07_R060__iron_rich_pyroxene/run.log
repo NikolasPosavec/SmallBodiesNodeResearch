@@ -1,0 +1,50 @@
+=READING INPUTS FROM: input.in=======================================================================
+seed = 12345
+Using seed: 12345
+mesh = particle.off
+centralize was not given, using default value: 0
+=READ MESH FROM: particle.off========================================================================
+n_vertices: 6402, n_faces: 12800
+=MESH READ SUCCESFULLY=========
+=MATERIALS===========================================================================================
+Material format: ref_real ref_imag diffuse_inclusions mean_free_path albedo fname
+Surrouding medium format: ref_real ref_imag 0
+media was not given, using default value: n=1+i0
+material1 = n=1.675+i0.0212
+=====================================================================================================
+nbins = 36
+nbins_fine_details_start was not given, using default value: 180
+force_interaction = 1
+ignore_absorption was not given, using default value: 0
+prevent_TR was not given, using default value: 0
+max_scattering = 200
+I_cutoff_limit = 9.9999999999999995e-08
+killswitch_start = 70
+wavelen = 6.2831853071795862
+mesh_scale = 20
+beam_radius = -1
+=TRACER: INITIALIZE==================================================================================
+nrays = 20000
+check_time_after_nrays was not given, using default value: 10000
+allocated_time_in_hours was not given, using default value: 99999
+=TRACER: START=======================================================================================
+=TRACING: FINISHED===================================================================================
+output_file was not given, using default value: outputS.out
+pmatrix_out was not given, using default value: pmatrix.out
+details_out was not given, using default value: details.out
+=OUTPUT==============================================================================================
+From: 20000 rays 14080 unhit 0 hit but not scattered
+Real_Area: 1470.4382633175398, Eff_area: 1470.4382633175398
+===============================
+Q_abs      : 0.75469900805178936
+Q_abs_diff : 0
+Q_sca      : 0.24516928739113253
+Q_stop     : 2.9341777086171612e-06
+Q_surf     : 0.00012877037935880544
+===============================
+Total      : 0.99999999999998923
+===============================
+Seed       : 12345
+Q_dt       : nan
+=SAVING OUTPUT=================
+=EXIT================================================================================================
