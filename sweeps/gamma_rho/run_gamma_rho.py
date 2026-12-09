@@ -146,22 +146,21 @@ def run_one(job, force, counter):
     return "ok"
 
 
-def collect(jobs, out_csv):
+def collect(runs_dir, shapes, out_csv):
+    """Table of every finished run in runs_dir (not only this invocation's)."""
     rows = []
-    for job in jobs:
-        pj = job["run_dir"] / "params.json"
-        if not pj.exists():
-            continue
+    for pj in sorted(runs_dir.glob("*/params.json")):
+        run_dir = pj.parent
         p = json.loads(pj.read_text())
-        s = scr.summarize_output(job["run_dir"] / "outputS.out")
-        d = scr.read_details(job["run_dir"] / "details.out")
-        rows.append({"shape": p["shape"], "series": job["series"],
+        s = scr.summarize_output(run_dir / "outputS.out")
+        d = scr.read_details(run_dir / "details.out")
+        rows.append({"shape": p["shape"], "series": shapes[p["shape"]]["series"],
                      "gamma_deg": p["gamma_deg"], "rho_pct": p["rho_pct"],
                      "material": p["material"], "n": p["n"], "k": p["k"],
                      "size_parameter": p["size_parameter"],
                      "max_pol": f"{s['max_pol']:.5f}", "angle_max_pol": s["angle_max_pol"],
                      "Q_abs": d.get("Q_abs"), "Q_sca": d.get("Q_sca"),
-                     "runtime_s": p.get("runtime_s"), "run_dir": scr.rel(job["run_dir"])})
+                     "runtime_s": p.get("runtime_s"), "run_dir": scr.rel(run_dir)})
     with out_csv.open("w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=RESULT_COLUMNS)
         w.writeheader()
@@ -217,8 +216,8 @@ def main():
         status = list(pool.map(lambda j: run_one(j, args.force, counter), todo))
     scr.log(f"finished in {time.time() - t0:.0f} s; {status.count('failed')} failed")
 
-    rows = collect(jobs, args.out.resolve() / f"results_x{size}.csv")
-    scr.log(f"results: {len(rows)}/{len(jobs)} runs in results_x{size}.csv")
+    rows = collect(runs_dir, shapes, args.out.resolve() / f"results_x{size}.csv")
+    scr.log(f"results: {len(rows)} finished runs in results_x{size}.csv")
 
 
 if __name__ == "__main__":
