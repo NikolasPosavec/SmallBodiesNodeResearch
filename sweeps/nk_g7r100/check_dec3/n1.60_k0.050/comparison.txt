@@ -1,0 +1,4 @@
+Rerun of Dec 3 point n1.60_k0.050 on the screening particle through sweeps/run_nk_sweep.py run_one(), compared with sweeps/nk/n1.60_k0.050
+input.in identical:            True
+outputS.out byte-identical:    True
+details.out byte-identical:    True

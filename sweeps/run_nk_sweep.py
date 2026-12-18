@@ -127,16 +127,20 @@ def is_done(run_dir):
     return (run_dir / "params.json").exists() and (run_dir / "outputS.out").exists()
 
 
-def run_one(run_dir, n, k_nominal, k_used, label, shape, mesh_hash, commit, counter):
+def run_one(run_dir, n, k_nominal, k_used, label, shape, mesh_hash, commit, counter,
+            mesh=MESH, nrays=NRAYS, extra=None):
+    """One sirismp run. mesh / nrays default to the Dec 3 screening sweep; other
+    sweeps (e.g. sweeps/nk_g7r100/run_g7r100.py) pass their own. extra: dict of
+    additional params.json fields."""
     if is_done(run_dir):
         log(f"skip  {run_dir.name} (already done)")
         return "skipped"
     run_dir.mkdir(parents=True, exist_ok=True)
     (run_dir / "params.json").unlink(missing_ok=True)
-    shutil.copy(MESH, run_dir / "particle.off")
+    shutil.copy(mesh, run_dir / "particle.off")
     mat = {"name": label, "n": n, "k": k_used}
     (run_dir / "input.in").write_text(
-        scr.sirismp_input_text(mat, NRAYS, NBINS, "particle.off"))
+        scr.sirismp_input_text(mat, nrays, NBINS, "particle.off"))
 
     log(f"start {run_dir.name}  (n={n}, k={k_used!r})")
     t0 = time.time()
@@ -150,15 +154,16 @@ def run_one(run_dir, n, k_nominal, k_used, label, shape, mesh_hash, commit, coun
     params = {
         "run": run_dir.name, "label": label,
         "n": n, "k": k_nominal, "k_sirismp": k_used,
-        "nrays": NRAYS, "nbins": NBINS, "bin_width_deg": 180 / NBINS,
+        "nrays": nrays, "nbins": NBINS, "bin_width_deg": 180 / NBINS,
         "size_parameter": scr.SIZE_PARAMETER, "wavelen": scr.WAVELEN,
         "mesh_scale": scr.SIZE_PARAMETER, "ray_seed": scr.RAY_SEED,
         "solid": True, "material_line": f"material1 {n!r} {k_used!r} 0",
-        "shape": shape, "mesh": scr.rel(MESH), "mesh_sha256": mesh_hash,
+        "shape": shape, "mesh": scr.rel(mesh), "mesh_sha256": mesh_hash,
         "siris_fixed": scr.SIRIS_FIXED,
         "runtime_s": round(elapsed, 1), "started": started,
         "git_commit": commit, "host": "MacBook Air M4",
     }
+    params.update(extra or {})
     (run_dir / "params.json").write_text(json.dumps(params, indent=2) + "\n")
     with counter["lock"]:
         counter["done"] += 1
