@@ -1,0 +1,43 @@
+{
+  "run": "n1.60_k0.050",
+  "label": "grid n=1.6 k=0.05",
+  "n": 1.6,
+  "k": 0.05,
+  "k_sirismp": 0.05,
+  "nrays": 20000,
+  "nbins": 36,
+  "bin_width_deg": 5.0,
+  "size_parameter": 20,
+  "wavelen": 6.283185307179586,
+  "mesh_scale": 20,
+  "ray_seed": 12345,
+  "solid": true,
+  "material_line": "material1 1.6 0.05 0",
+  "shape": {
+    "sigma": 0.153,
+    "power_law": 0.372,
+    "lmin": 2,
+    "lmax": 20,
+    "seed": 1,
+    "rows_per_octant": 40,
+    "name": "G07_R100",
+    "gamma_deg": 7.0,
+    "rho_pct": 99.982
+  },
+  "mesh": "sweeps/gamma_rho/shapes/G07_R100/particle.off",
+  "mesh_sha256": "f73ee0b054b4efad3a4b6cbf40408fa09a45d49afedb951d52b3734f5ae006a9",
+  "siris_fixed": {
+    "max_scattering": 200,
+    "killswitch_start": 70,
+    "I_cutoff_limit": 1e-07,
+    "force_interaction": 1,
+    "beam_radius": -1
+  },
+  "runtime_s": 280.9,
+  "started": "2026-12-17T20:51:06-05:00",
+  "git_commit": "dc9b0c3fe715e50a416762a1ea3d9c50f105f40b-dirty",
+  "host": "MacBook Air M4",
+  "sweep": "nk_g7r100",
+  "job_set": "grid20k",
+  "particle": "\u0393 7\u00b0, \u03c1 100% (G07_R100)"
+}
